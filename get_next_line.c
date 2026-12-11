@@ -6,7 +6,7 @@
 /*   By: alegaspa <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 13:53:21 by alegaspa          #+#    #+#             */
-/*   Updated: 2026/12/11 16:42:48 by alegaspa         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:48:50 by alegaspa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ char	*get_next_line(int fd)
 	ssize_t	len;
 //	char	*end;
 
+// verification si la stash a une autre nouvelle ligne
 	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	while ((len = read(fd, buffer, BUFFER_SIZE)) > 0)
 	{
