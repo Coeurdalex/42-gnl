@@ -25,5 +25,6 @@ int	main()
 		printf("%s", line);
 		free(line);
 	}
+	free(line);
 	return (42);
 }

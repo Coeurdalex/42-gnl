@@ -90,7 +90,7 @@ char	*create_new_line(char **stash)
 
 //	i = 0;
 	end = ft_strchr(*stash, '\n');
-	line = ft_substr(*stash, 0, (size_t)(end - *stash));
+	line = ft_substr(*stash, 0, (size_t)((end + 1) - *stash));
 	tmp = ft_substr(*stash, (size_t)(end + 1), (ft_strlen(*stash) - (size_t)(end + 1)));
 //	printf("%s\n", tmp);
 /*	while (*stash[i] != (char)'\n')
@@ -98,7 +98,9 @@ char	*create_new_line(char **stash)
 	tmp = ft_substr(*stash, i, ft_strlen(*stash) - i);*/
 	free(*stash);
 	*stash = ft_strdup(tmp);
-	printf("%s\n", *stash);
+/*	if (!*stash)
+		free(*stash);*/
+//	printf("%s\n", *stash);
 //	printf("%s", line);
 	free(tmp);
 	return (line);
