@@ -22,5 +22,6 @@ int	main()
 	fd = open("text.txt", O_RDONLY);
 	line = get_next_line(fd);
 	printf("%s", line);
+	free(line); 
 	return (42);
 }

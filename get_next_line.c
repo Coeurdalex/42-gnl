@@ -11,47 +11,49 @@
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+#include <stdio.h> 
 
 char	*get_next_line(int fd)
 {
 	static char	*stash;
 	char	*buffer;
 	char	*line;
+	char	*tmp;
 	ssize_t	len;
-//	char	*end;
 
-// verification si la stash a une autre nouvelle ligne
+	line = NULL;
+	if (stash && ft_strchr(stash, '\n'))
+		return(create_new_line(&stash));
 	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
-	while ((len = read(fd, buffer, BUFFER_SIZE)) > 0)
+	if (!buffer)
+		return (NULL);
+	while ((len = read(fd, buffer, BUFFER_SIZE)) > 0 /*&& !ft_strchr(stash,'\n')*/)
 	{
 		buffer[len] = '\0';
 		if (!stash)
-			stash = ft_strdup(buffer, len);
+			stash = ft_strdup(buffer);
 		else
-			stash = ft_strjoin(stash, buffer);
-
-/* a fair le swap de str malloc
- *
- * {
-		tmp = ft_strjoin(str, " ");
-		free(str);
-		str = ft_strdup(tmp);
-		free(tmp);
- * } merci join arg
- * puis fonction de sub str
- *
- */
-	//	end = ft_strchr(stash);
+		{
+			tmp = ft_strjoin(stash, buffer);
+			free(stash);
+			stash = ft_strdup(tmp);
+			free(tmp);
+		}
+		if (ft_strchr(stash, '\n'))
+		{
+			line = create_new_line(&stash);
+			break;
+		}
 	}
+//	line = create_new_line(&stash);
+//	printf("%s", line);
 	free(buffer);
-	line = stash;
-
 	return (line);
 }
 
 
 
-/*char	*ft_substr(char const *s, unsigned int start, size_t len)
+char	*ft_substr(char *s, unsigned int start, size_t len)
 {
 	char	*str;
 	size_t	i;
@@ -77,9 +79,30 @@ char	*get_next_line(int fd)
 	}
 	str[i] = '\0';
 	return (str);
-}*/
+}
 
+char	*create_new_line(char **stash)
+{
+	char	*end;
+	char	*line;
+	char	*tmp;
+//	int	i;
 
+//	i = 0;
+	end = ft_strchr(*stash, '\n');
+	line = ft_substr(*stash, 0, (size_t)(end - *stash));
+	tmp = ft_substr(*stash, (size_t)(end + 1), (ft_strlen(*stash) - (size_t)(end + 1)));
+	printf("%s\n", tmp);
+/*	while (*stash[i] != (char)'\n')
+		i++;
+	tmp = ft_substr(*stash, i, ft_strlen(*stash) - i);*/
+	free(*stash);
+	*stash = ft_strdup(tmp);
+	printf("%s\n", *stash);
+//	printf("%s", line);
+	free(tmp);
+	return (line);
+}
 
 
 

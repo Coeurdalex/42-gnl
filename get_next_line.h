@@ -18,8 +18,12 @@
 #include <stddef.h>
 
 char	*get_next_line(int fd);
-char	*ft_strdup(char *src, int len);
+char    *ft_substr(char *s, unsigned int start, size_t len);
+char    *create_new_line(char **stash);
+char    *ft_strchr(char *s, int c);
+size_t  ft_strlen(const char *str);
 char	*ft_strjoin(char const *s1, char const *s2);
+char	*ft_strdup(char *src);
 
 #endif
 

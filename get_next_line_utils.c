@@ -12,11 +12,8 @@
 
 #include "get_next_line.h"
 
-/*char	*ft_strchr(char *s, int c)
+char	*ft_strchr(char *s, int c)
 {
-	int	i;
-
-	i = 0;
 	while (*s != '\0')
 	{
 		if (*s == (char)c)
@@ -26,9 +23,9 @@
 	if (*s == (char)c)
 		return ((char *)s);
 	return (0);
-}*/
+}
 
-static size_t	ft_strlen(const char *str)
+size_t	ft_strlen(const char *str)
 {
 	int	i;
 
@@ -61,11 +58,9 @@ char	*ft_strjoin(char const *s1, char const *s2)
 {
 	char		*join;
 	size_t		size;
-	int			i;
 
 	if (!s1 || !s2)
 		return (NULL);
-	i = 0;
 	size = ft_strlen(s1) + ft_strlen(s2);
 	join = malloc(sizeof(char) * size + 1);
 	if (!join)
@@ -77,13 +72,13 @@ char	*ft_strjoin(char const *s1, char const *s2)
 }
 
 
-char	*ft_strdup(char *src, int len)
+char	*ft_strdup(char *src)
 {
 	int	i;
 	char	*stash;
 
 	i = 0;
-	stash = malloc(sizeof(char) * len);
+	stash = malloc(sizeof(char) * (ft_strlen(src) + 1));
 	if (!stash)
 		return (NULL);
 	while (src[i] != '\0')
