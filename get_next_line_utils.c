@@ -6,7 +6,7 @@
 /*   By: alegaspa <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 08:47:14 by alegaspa          #+#    #+#             */
-/*   Updated: 2026/12/11 16:26:38 by alegaspa         ###   ########.fr       */
+/*   Updated: 2026/12/14 19:40:19 by alegaspa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,58 +35,76 @@ size_t	ft_strlen(const char *str)
 	return (i);
 }
 
-static char	*ft_strcat(char *dest, const char *src)
+char	*ft_strjoin(char const *dest, char const *src)
 {
+	char			*join;
+	size_t			size;
 	unsigned int	i;
 	unsigned int	j;
 
 	i = 0;
 	j = 0;
-	while (dest[i] != '\0')
-		i++;
-	while (src[j] != '\0')
-	{
-		dest[i] = src[j];
-		i++;
-		j++;
-	}
-	dest[i] = '\0';
-	return (dest);
-}
-
-char	*ft_strjoin(char const *s1, char const *s2)
-{
-	char		*join;
-	size_t		size;
-
-	if (!s1 || !s2)
+	if (!dest || !src)
 		return (NULL);
-	size = ft_strlen(s1) + ft_strlen(s2);
-	join = malloc(sizeof(char) * size + 1);
+	size = ft_strlen(dest) + ft_strlen(src);
+	join = malloc(sizeof(char) * (size + 1));
 	if (!join)
 		return (NULL);
-	join[0] = '\0';
-	ft_strcat(join, s1);
-	ft_strcat(join, s2);
+	while (dest[i] != '\0')
+	{
+		join[i] = dest[i];
+		i++;
+	}
+	while (src[j] != '\0')
+		join[i++] = src[j++];
+	join[i] = '\0';
 	return (join);
 }
 
-
-char	*ft_strdup(char *src)
+char	*ft_strdup(const char *src)
 {
-	int	i;
-	char	*stash;
+	int		i;
+	char	*ptr;
 
 	i = 0;
-	stash = malloc(sizeof(char) * (ft_strlen(src) + 1));
-	if (!stash)
+	if (!src)
+		return (NULL);
+	ptr = malloc(sizeof(char) * (ft_strlen(src) + 1));
+	if (!ptr)
 		return (NULL);
 	while (src[i] != '\0')
 	{
-		stash[i] = src[i];
+		ptr[i] = src[i];
 		i++;
 	}
-	stash[i] = '\0';
-	return (stash);
+	ptr[i] = '\0';
+	return (ptr);
 }
 
+char	*ft_substr(char *s, unsigned int start, size_t len)
+{
+	char	*str;
+	size_t	i;
+
+	i = 0;
+	if (!s)
+		return (NULL);
+	if (start > ft_strlen(s))
+	{
+		str = ft_strdup("");
+		return (str);
+	}
+	while (i < len && s[i + start] != '\0')
+		i++;
+	str = malloc(sizeof(char) * (i + 1));
+	if (!str)
+		return (NULL);
+	i = 0;
+	while (i < len && s[i + start] != '\0')
+	{
+		str[i] = s[i + start];
+		i++;
+	}
+	str[i] = '\0';
+	return (str);
+}
